@@ -51,18 +51,18 @@ Arch::Arch(ArchArgs args) : args(args)
     if (boost::starts_with(args.device, "LIFCL") || boost::starts_with(args.device, "LFD2NX")) {
         family = "LIFCL";
     } else {
-        log_error("Unknown device string '%s' (expected device name like 'LIFCL-40-8SG72C')\n", args.device.c_str());
+        log_error("Unknown device string '%s' (expected device name like 'LIFCL-40-8SG72C' or 'LIFCL-33-8USG84C')\n", args.device.c_str());
     }
     auto last_sep = args.device.rfind('-');
     if (last_sep == std::string::npos)
-        log_error("Unknown device string '%s' (expected device name like 'LIFCL-40-8SG72C')\n", args.device.c_str());
+        log_error("Unknown device string '%s' (expected device name like 'LIFCL-40-8SG72C' or 'LIFCL-33-8USG84C')\n", args.device.c_str());
     device = args.device.substr(0, last_sep);
     speed = args.device.substr(last_sep + 1, 1);
     auto package_end = args.device.find_last_of("0123456789", args.device.substr(args.device.size() - 3) == "ES2"
                                                                       ? args.device.size() - 3
                                                                       : std::string::npos);
     if (package_end == std::string::npos || package_end < last_sep)
-        log_error("Unknown device string '%s' (expected device name like 'LIFCL-40-8SG72C')\n", args.device.c_str());
+        log_error("Unknown device string '%s' (expected device name like 'LIFCL-40-8SG72C' or 'LIFCL-33-8USG84C')\n", args.device.c_str());
     package = args.device.substr(last_sep + 2, (package_end - (last_sep + 2)) + 1);
     rating = args.device.substr(package_end + 1);
 

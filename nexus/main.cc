@@ -75,7 +75,7 @@ std::unique_ptr<Context> NexusCommandHandler::createContext(dict<std::string, Pr
         exit(0);
     }
     if (!vm.count("device")) {
-        log_error("device must be specified on the command line (e.g. --device LIFCL-40-9BG400CES)\n");
+        log_error("device must be specified on the command line (e.g. --device LIFCL-40-9BG400CES or --device LIFCL-33-8USG84C)\n");
     }
     chipArgs.device = vm["device"].as<std::string>();
     auto ctx = std::unique_ptr<Context>(new Context(chipArgs));
